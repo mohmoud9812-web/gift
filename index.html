@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية خاصة 🔒</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #140d18;
+      --bg-card: rgba(30, 20, 36, 0.86);
+      --accent-rose: #e11d48;
+      --accent-soft: #fb7185;
+      --accent-blush: #fda4af;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #3a1428 0%, #1e1424 45%, #140d18 100%);
+      color: #fdf2f8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-cairo {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    /* Glassmorphism romantic card */
+    .romantic-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(253, 164, 175, 0.18);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(225, 29, 72, 0.08);
+    }
+
+    /* Inputs */
+    .romantic-input {
+      background: rgba(15, 9, 19, 0.72);
+      border: 1px solid rgba(253, 164, 175, 0.22);
+      color: #fff;
+      transition: all 0.25s ease;
+    }
+    .romantic-input:focus {
+      outline: none;
+      border-color: #fb7185;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.22);
+    }
+
+    /* Primary Gradient Button */
+    .btn-rose {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-rose:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.52);
+      transform: translateY(-1px);
+    }
+    .btn-rose:active {
+      transform: translateY(1px);
+    }
+
+    /* Ambient floating bokeh particles */
+    .bokeh-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .bokeh-dot {
+      position: absolute;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(253, 164, 175, 0.25) 0%, rgba(225, 29, 72, 0) 70%);
+      animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.25; }
+      50% { transform: translateY(-40px) translateX(20px) scale(1.15); opacity: 0.55; }
+      100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.25; }
+    }
+
+    /* Floating hearts burst on unlock */
+    #hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      user-select: none;
+      animation: floatUp linear forwards;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.95; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) scale(1.3) rotate(25deg); opacity: 0; }
+    }
+
+    /* Shake animation for wrong password */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* Fade in view */
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .fade-in-view {
+      animation: fadeInScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Soft pulse on lock icon */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    .lock-pulse {
+      animation: softPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Gallery photo hover glow */
+    .gallery-item {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 113, 133, 0.55);
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.22);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #140d18; }
+    ::-webkit-scrollbar-thumb { background: #5b2139; border-radius: 999px; }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6 relative">
+
+  <!-- Ambient glowing orbs & bokeh -->
+  <div class="bokeh-layer" id="bokeh-layer">
+    <div class="fixed top-[-10%] right-[-10%] w-80 h-80 rounded-full bg-rose-600/20 blur-[110px]"></div>
+    <div class="fixed bottom-[-10%] left-[-10%] w-96 h-96 rounded-full bg-fuchsia-700/15 blur-[120px]"></div>
+  </div>
+
+  <!-- Floating hearts layer (triggered on unlock) -->
+  <div id="hearts-container"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] px-5 py-3 rounded-2xl bg-[#2a1224]/95 border border-rose-400/40 text-rose-50 text-sm font-medium shadow-2xl transition-all duration-300 opacity-0 translate-y-4 pointer-events-none flex items-center gap-2 max-w-[92vw] text-center">
+    <span id="toast-icon">✨</span>
+    <span id="toast-message">تم الحفظ بنجاح</span>
+  </div>
+
+  <!-- Floating Customize Gift Button -->
+  <button id="top-edit-btn" onclick="openEditMode()" class="fixed top-4 left-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-rose-200/25 text-rose-100 text-xs sm:text-sm font-medium transition-all backdrop-blur-md shadow-lg">
+    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+    </svg>
+    <span>تخصيص الهدية</span>
+  </button>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-2xl z-10 my-12">
+
+    <!-- ==================== 1. LOCK SCREEN ==================== -->
+    <section id="lock-screen" class="romantic-card rounded-3xl p-7 sm:p-10 text-center max-w-md mx-auto fade-in-view">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-rose-500/15 border border-rose-400/30 flex items-center justify-center lock-pulse shadow-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+
+      <h1 id="lock-title-display" class="text-2xl sm:text-3xl font-bold text-rose-50 mb-2">مقفولة بكلمة سر 🔒</h1>
+      <p class="text-rose-200/75 text-sm sm:text-base mb-5">اكتبي الكلمة السرية عشان تفتحي المفاجأة</p>
+
+      <!-- Hint Toggle & Box -->
+      <div id="hint-wrapper" class="mb-5">
+        <button type="button" onclick="toggleHint()" class="text-xs sm:text-sm text-rose-300 hover:text-rose-200 underline underline-offset-4 transition">
+          عايزة تلميح؟ 💡
+        </button>
+        <div id="lock-hint-box" class="hidden mt-3 px-4 py-2.5 rounded-2xl bg-rose-500/10 border border-rose-300/20 text-rose-100 text-sm">
+          <span class="font-bold text-rose-300">تلميح: </span>
+          <span id="lock-hint-text"></span>
+        </div>
+      </div>
+
+      <!-- Unlock Form -->
+      <form onsubmit="handleUnlock(event)" class="space-y-4">
+        <div class="relative">
+          <input
+            type="password"
+            id="password-input"
+            placeholder="اكتبي كلمة السر هنا..."
+            autocomplete="off"
+            class="romantic-input w-full px-4 py-3.5 rounded-2xl text-center text-base sm:text-lg tracking-wide"
+          />
+          <button
+            type="button"
+            onclick="togglePasswordVisibility('password-input', this)"
+            class="absolute left-3.5 top-1/2 -translate-y-1/2 text-rose-300/70 hover:text-rose-100 p-1"
+            title="إظهار / إخفاء"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </button>
+        </div>
+
+        <p id="lock-error" class="text-rose-400 text-sm min-h-[20px] font-medium"></p>
+
+        <button type="submit" class="btn-rose w-full py-3.5 rounded-2xl text-white font-bold text-base sm:text-lg flex items-center justify-center gap-2">
+          <span>افتحي المفاجأة</span>
+          <span>💌</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== 2. GIFT REVEAL VIEW ==================== -->
+    <section id="reveal-screen" class="hidden romantic-card rounded-3xl p-6 sm:p-9 text-center fade-in-view">
+      <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-rose-500/15 border border-rose-300/25 text-rose-200 text-xs font-medium mb-4">
+        ✨ فتحتي المفاجأة ✨
+      </div>
+
+      <h1 id="reveal-title-display" class="text-2xl sm:text-4xl font-extrabold text-rose-50 mb-5 leading-snug"></h1>
+
+      <!-- Live Relationship Counter -->
+      <div id="counter-box" class="hidden mb-7 p-4 sm:p-5 rounded-2xl bg-gradient-to-l from-rose-950/80 via-[#2a1226]/80 to-fuchsia-950/60 border border-rose-300/20">
+        <p class="text-xs sm:text-sm text-rose-200/80 mb-3">مع بعض بقى لينا</p>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center">
+          <div class="bg-black/30 rounded-xl py-2.5 px-1 border border-rose-200/10">
+            <div id="cnt-days" class="text-xl sm:text-3xl font-extrabold text-rose-300 font-cairo">0</div>
+            <div class="text-[11px] sm:text-xs text-rose-100/80">يوم</div>
+          </div>
+          <div class="bg-black/30 rounded-xl py-2.5 px-1 border border-rose-200/10">
+            <div id="cnt-hours" class="text-xl sm:text-3xl font-extrabold text-rose-300 font-cairo">0</div>
+            <div class="text-[11px] sm:text-xs text-rose-100/80">ساعة</div>
+          </div>
+          <div class="bg-black/30 rounded-xl py-2.5 px-1 border border-rose-200/10">
+            <div id="cnt-minutes" class="text-xl sm:text-3xl font-extrabold text-rose-300 font-cairo">0</div>
+            <div class="text-[11px] sm:text-xs text-rose-100/80">دقيقة</div>
+          </div>
+          <div class="bg-black/30 rounded-xl py-2.5 px-1 border border-rose-200/10">
+            <div id="cnt-seconds" class="text-xl sm:text-3xl font-extrabold text-rose-300 font-cairo">0</div>
+            <div class="text-[11px] sm:text-xs text-rose-100/80">ثانية</div>
+          </div>
+        </div>
+        <p id="cnt-since" class="text-[11px] text-rose-200/60 mt-3"></p>
+      </div>
+
+      <!-- Heartfelt Message -->
+      <div class="text-right bg-black/25 border border-rose-200/10 rounded-2xl p-5 sm:p-6 mb-7">
+        <p id="reveal-message-display" class="text-rose-50/95 text-base sm:text-lg leading-loose whitespace-pre-wrap"></p>
+      </div>
+
+      <!-- Multi-Photo Gallery -->
+      <div id="gallery-section" class="hidden mb-8">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <span class="h-px w-10 bg-rose-300/30"></span>
+          <h2 class="text-lg sm:text-xl font-bold text-rose-100">أجمل ذكرياتنا مع بعض 📸</h2>
+          <span class="h-px w-10 bg-rose-300/30"></span>
+        </div>
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- Bottom Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="lockAgain()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-rose-200/20 text-rose-100 text-sm font-medium transition">
+          اقفلي الهدية تاني 🔒
+        </button>
+        <button type="button" id="reveal-edit-btn" onclick="openEditMode()" class="px-5 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/30 text-rose-100 text-sm font-medium transition">
+          تخصيص الهدية ✏️
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CUSTOMIZATION PANEL ==================== -->
+    <section id="edit-screen" class="hidden romantic-card rounded-3xl p-6 sm:p-8 fade-in-view">
+      <div class="flex items-center justify-between mb-6 pb-4 border-b border-rose-200/15">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-rose-50">تخصيص الهدية ✨</h2>
+          <p class="text-xs sm:text-sm text-rose-200/70 mt-1">ارفع صورك مباشرة أو حط روابطها، وبعدها حمّل ملف HTML جاهز للإرسال</p>
+        </div>
+        <button type="button" onclick="cancelEdit()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-rose-200 text-sm transition" title="إغلاق">
+          ✕
+        </button>
+      </div>
+
+      <form id="editor-form" onsubmit="saveAndPreview(event)" class="space-y-5 text-right">
+        <!-- Titles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-lock-title" class="block text-sm font-medium text-rose-200 mb-1.5">عنوان شاشة القفل</label>
+            <input type="text" id="edit-lock-title" required placeholder="مقفولة بكلمة سر 🔒" class="romantic-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base" />
+          </div>
+          <div>
+            <label for="edit-gift-title" class="block text-sm font-medium text-rose-200 mb-1.5">عنوان الهدية بعد الفتح</label>
+            <input type="text" id="edit-gift-title" required placeholder="إلى أجمل حاجة في حياتي ❤️" class="romantic-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base" />
+          </div>
+        </div>
+
+        <!-- Password & Hint -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="edit-password" class="block text-sm font-medium text-rose-200 mb-1.5">كلمة السر</label>
+            <input type="text" id="edit-password" required placeholder="مثال: 14-2 أو اسمها" class="romantic-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base" />
+          </div>
+          <div>
+            <label for="edit-hint" class="block text-sm font-medium text-rose-200 mb-1.5">تلميح كلمة السر</label>
+            <input type="text" id="edit-hint" placeholder="تاريخ أول مرة اتكلمنا فيها" class="romantic-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base" />
+          </div>
+        </div>
+
+        <!-- Counter Date + Toggle -->
+        <div class="p-4 rounded-2xl bg-black/25 border border-rose-200/10 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <label for="edit-show-counter" class="text-sm font-medium text-rose-100 cursor-pointer">إظهار عداد الوقت (أيام، ساعات، دقائق، ثواني)</label>
+            <input type="checkbox" id="edit-show-counter" class="w-5 h-5 accent-rose-500 rounded cursor-pointer" />
+          </div>
+          <div>
+            <label for="edit-date" class="block text-xs text-rose-200/75 mb-1">تاريخ البداية</label>
+            <input type="date" id="edit-date" class="romantic-input w-full px-4 py-2.5 rounded-xl text-sm sm:text-base" />
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div>
+          <label for="edit-message" class="block text-sm font-medium text-rose-200 mb-1.5">الرسالة الطويلة</label>
+          <textarea id="edit-message" rows="5" required placeholder="اكتب كل اللي في قلبك هنا..." class="romantic-input w-full px-4 py-3 rounded-xl text-sm sm:text-base leading-relaxed resize-y"></textarea>
+        </div>
+
+        <!-- MULTI-PHOTO MANAGER -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-black/25 border border-rose-300/20 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-rose-100">إدارة الصور (4 صور أو أكثر) 📸</h3>
+              <p class="text-xs text-rose-200/65 mt-0.5">يتم ضغط الصور المرفوعة تلقائياً لتبقى خفيفة وسريعة</p>
+            </div>
+            <span id="photo-count-badge" class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-300/30 text-rose-200 text-xs font-bold">0 صور</span>
+          </div>
+
+          <!-- Upload Directly from Device -->
+          <div>
+            <label class="w-full cursor-pointer flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-2xl border-2 border-dashed border-rose-400/40 bg-rose-500/10 hover:bg-rose-500/15 text-rose-100 font-semibold text-sm transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>ارفع صور من جهازك (تقدر تختار أكتر من صورة)</span>
+              <input type="file" id="photo-file-input" accept="image/*" multiple class="hidden" onchange="handleImageUpload(event)" />
+            </label>
+          </div>
+
+          <!-- Or Add External URL -->
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="photo-url-input" placeholder="أو الصق رابط صورة مباشر https://..." dir="ltr" class="romantic-input flex-1 px-4 py-2.5 rounded-xl text-sm text-left" />
+            <button type="button" onclick="addPhotoByUrl()" class="px-5 py-2.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/35 border border-rose-300/35 text-rose-100 text-sm font-bold whitespace-nowrap transition">
+              + إضافة رابط
+            </button>
+          </div>
+
+          <!-- Photo Thumbnails List -->
+          <div id="editor-photos-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
+        </div>
+
+        <!-- Hide edit button option for final exported HTML -->
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-rose-200/15 cursor-pointer">
+          <input type="checkbox" id="edit-hide-btn-export" checked class="w-4 h-4 accent-rose-500 rounded" />
+          <span class="text-xs sm:text-sm text-rose-100">إخفاء زر «تخصيص الهدية» في النسخة النهائية عند التحميل</span>
+        </label>
+
+        <!-- Action Buttons -->
+        <div class="pt-2 space-y-3">
+          <button type="submit" class="btn-rose w-full py-3.5 rounded-2xl text-white font-bold text-base">
+            حفظ ومعاينة 🔒
+          </button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="downloadStandaloneHTML()" class="py-3 px-4 rounded-2xl bg-emerald-600/80 hover:bg-emerald-500/90 border border-emerald-300/30 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>تحميل ملف جاهز للإرسال (HTML)</span>
+            </button>
+
+            <button type="button" onclick="copyShareableLink()" class="py-3 px-4 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-300/35 text-rose-100 font-bold text-sm transition flex items-center justify-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>نسخ رابط المشاركة</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox" class="fixed inset-0 z-[90] hidden bg-black/92 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+    <button type="button" onclick="closeLightbox()" class="absolute top-5 left-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl flex items-center justify-center transition" title="إغلاق">
+      ×
+    </button>
+
+    <button type="button" onclick="prevLightbox(event)" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl flex items-center justify-center transition" title="السابقة">
+      ›
+    </button>
+
+    <div class="max-w-4xl w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="صورة مكبرة" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl border border-rose-200/20 object-contain" />
+      <p id="lightbox-caption" class="text-rose-100 text-sm sm:text-base text-center px-4"></p>
+      <p id="lightbox-counter" class="text-rose-300/70 text-xs"></p>
+    </div>
+
+    <button type="button" onclick="nextLightbox(event)" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white text-2xl flex items-center justify-center transition" title="التالية">
+      ‹
+    </button>
+  </div>
+
+  <!-- Embedded Data Placeholder (replaced automatically when downloading standalone HTML) -->
+  <script id="embedded-gift-data" type="application/json">null</script>
+
+  <script>
+    const DEFAULT_GIFT = {
+      lockTitle: "مقفولة بكلمة سر 🔒",
+      giftTitle: "إلى أجمل حاجة في حياتي ❤️",
+      password: "123",
+      hint: "كلمة السر التجريبية هي: 123 (غيّرها من زر تخصيص الهدية)",
+      showCounter: true,
+      startDate: "2024-02-14",
+      message: "كل يوم بيفوت وإنتِ في حياتي هو هدية لوحده.\nوجودك بيخلي الأيام العادية أجمل، وضحكتك بتهوّن عليا أي تعب.\n\nدوس على زر «تخصيص الهدية» فوق على الشمال وارفع صوركم مباشرة من جهازك، وبعدها اضغط «تحميل ملف جاهز للإرسال»! 💌",
+      photos: [], // array of { src: string, caption: string }
+      hideEditInExport: true
+    };
+
+    const STORAGE_KEY = "romantic_gift_app_v2";
+    let currentGift = { ...DEFAULT_GIFT };
+    let editorPhotos = []; // working copy inside edit mode
+    let counterInterval = null;
+    let lightboxIndex = 0;
+    let toastTimer = null;
+
+    // ---- UTF-8 Safe Base64 for URL Hash ----
+    function encodeGiftData(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binary = "";
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeGiftData(hashStr) {
+      let base64 = hashStr.replace(/-/g, "+").replace(/_/g, "/");
+      while (base64.length % 4) base64 += "=";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    // ---- Load Gift Data (Embedded Export -> URL Hash -> localStorage -> Default) ----
+    function loadGiftData() {
+      // 1. Check embedded data (for downloaded standalone HTML)
+      try {
+        const embeddedEl = document.getElementById("embedded-gift-data");
+        if (embeddedEl && embeddedEl.textContent.trim() && embeddedEl.textContent.trim() !== "null") {
+          const parsed = JSON.parse(embeddedEl.textContent);
+          if (parsed && parsed.password !== undefined) {
+            currentGift = { ...DEFAULT_GIFT, ...parsed };
+            if (currentGift.isExported && currentGift.hideEditInExport) {
+              document.getElementById("top-edit-btn").classList.add("hidden");
+              const revealEditBtn = document.getElementById("reveal-edit-btn");
+              if (revealEditBtn) revealEditBtn.classList.add("hidden");
+            }
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Embedded data parse error:", e);
+      }
+
+      // 2. Check URL hash (#data=...)
+      try {
+        const hash = window.location.hash;
+        if (hash && hash.startsWith("#data=")) {
+          const parsed = decodeGiftData(hash.slice(6));
+          if (parsed && parsed.password !== undefined) {
+            currentGift = { ...DEFAULT_GIFT, ...parsed };
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Hash decode error:", e);
+      }
+
+      // 3. Check localStorage
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          currentGift = { ...DEFAULT_GIFT, ...JSON.parse(saved) };
+          return;
+        }
+      } catch (e) {
+        console.warn("localStorage read error:", e);
+      }
+
+      currentGift = { ...DEFAULT_GIFT };
+    }
+
+    // ---- Ambient Bokeh Background ----
+    function createBokeh() {
+      const layer = document.getElementById("bokeh-layer");
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement("div");
+        dot.className = "bokeh-dot";
+        const size = 24 + Math.random() * 80;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.animationDuration = `${6 + Math.random() * 10}s`;
+        dot.style.animationDelay = `${-Math.random() * 10}s`;
+        layer.appendChild(dot);
+      }
+    }
+
+    // ---- View Switching ----
+    function showView(viewId) {
+      ["lock-screen", "reveal-screen", "edit-screen"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (id === viewId) {
+          el.classList.remove("hidden", "fade-in-view");
+          void el.offsetWidth;
+          el.classList.add("fade-in-view");
+        } else {
+          el.classList.add("hidden");
+        }
+      });
+
+      const topBtn = document.getElementById("top-edit-btn");
+      if (viewId === "edit-screen" || (currentGift.isExported && currentGift.hideEditInExport)) {
+        topBtn.classList.add("hidden");
+      } else {
+        topBtn.classList.remove("hidden");
+      }
+    }
+
+    // ---- Lock Screen ----
+    function renderLockScreen() {
+      document.getElementById("lock-title-display").textContent = currentGift.lockTitle || "مقفولة بكلمة سر 🔒";
+      const hintWrapper = document.getElementById("hint-wrapper");
+      const hintBox = document.getElementById("lock-hint-box");
+      hintBox.classList.add("hidden");
+
+      if (currentGift.hint && currentGift.hint.trim() !== "") {
+        document.getElementById("lock-hint-text").textContent = currentGift.hint.trim();
+        hintWrapper.classList.remove("hidden");
+      } else {
+        hintWrapper.classList.add("hidden");
+      }
+
+      document.getElementById("password-input").value = "";
+      document.getElementById("lock-error").textContent = "";
+    }
+
+    function toggleHint() {
+      document.getElementById("lock-hint-box").classList.toggle("hidden");
+    }
+
+    function handleUnlock(e) {
+      e.preventDefault();
+      const input = document.getElementById("password-input");
+      const errorEl = document.getElementById("lock-error");
+      const card = document.getElementById("lock-screen");
+      const entered = input.value.trim();
+
+      if (entered === String(currentGift.password).trim()) {
+        errorEl.textContent = "";
+        renderRevealScreen();
+        showView("reveal-screen");
+        launchFloatingHearts();
+      } else {
+        errorEl.textContent = "مش دي الكلمة الصح.. جربي تاني 😉";
+        card.classList.remove("animate-shake");
+        void card.offsetWidth;
+        card.classList.add("animate-shake");
+        input.focus();
+      }
+    }
+
+    function lockAgain() {
+      if (counterInterval) clearInterval(counterInterval);
+      renderLockScreen();
+      showView("lock-screen");
+    }
+
+    // ---- Reveal Screen & Live Counter ----
+    function renderRevealScreen() {
+      document.getElementById("reveal-title-display").textContent = currentGift.giftTitle || "إلى أجمل حاجة في حياتي ❤️";
+      document.getElementById("reveal-message-display").textContent = currentGift.message || "";
+
+      // Live Relationship Counter
+      const counterBox = document.getElementById("counter-box");
+      if (counterInterval) clearInterval(counterInterval);
+
+      if (currentGift.showCounter && currentGift.startDate) {
+        const start = new Date(currentGift.startDate + "T00:00:00");
+        if (!isNaN(start.getTime())) {
+          counterBox.classList.remove("hidden");
+          document.getElementById("cnt-since").textContent = `بدايتنا كانت يوم ${currentGift.startDate}`;
+          const updateCounter = () => {
+            const diff = Math.max(0, Date.now() - start.getTime());
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            document.getElementById("cnt-days").textContent = days;
+            document.getElementById("cnt-hours").textContent = hours;
+            document.getElementById("cnt-minutes").textContent = minutes;
+            document.getElementById("cnt-seconds").textContent = seconds;
+          };
+          updateCounter();
+          counterInterval = setInterval(updateCounter, 1000);
+        } else {
+          counterBox.classList.add("hidden");
+        }
+      } else {
+        counterBox.classList.add("hidden");
+      }
+
+      // Multi-Photo Gallery
+      const gallerySection = document.getElementById("gallery-section");
+      const galleryGrid = document.getElementById("gallery-grid");
+      galleryGrid.innerHTML = "";
+
+      const photos = Array.isArray(currentGift.photos) ? currentGift.photos.filter(p => p && p.src) : [];
+      if (photos.length > 0) {
+        gallerySection.classList.remove("hidden");
+        photos.forEach((photo, idx) => {
+          const item = document.createElement("div");
+          item.className = "gallery-item rounded-2xl overflow-hidden bg-black/30 border border-rose-200/15 cursor-pointer group flex flex-col";
+          item.onclick = () => openLightbox(idx);
+
+          const imgWrap = document.createElement("div");
+          imgWrap.className = "relative overflow-hidden aspect-[4/3] bg-black/40";
+
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.caption || `صورة ${idx + 1}`;
+          img.className = "w-full h-full object-cover transition-transform duration-500 group-hover:scale-105";
+          img.onerror = () => {
+            img.src = "https://placehold.co/600x450/241428/fda4af?text=Photo";
+          };
+
+          imgWrap.appendChild(img);
+          item.appendChild(imgWrap);
+
+          if (photo.caption && photo.caption.trim() !== "") {
+            const cap = document.createElement("p");
+            cap.className = "p-3 text-xs sm:text-sm text-rose-100/90 text-center bg-black/25";
+            cap.textContent = photo.caption.trim();
+            item.appendChild(cap);
+          }
+
+          galleryGrid.appendChild(item);
+        });
+      } else {
+        gallerySection.classList.add("hidden");
+      }
+    }
+
+    // ---- Lightbox ----
+    function openLightbox(index) {
+      const photos = (currentGift.photos || []).filter(p => p && p.src);
+      if (!photos.length) return;
+      lightboxIndex = index;
+      updateLightbox();
+      document.getElementById("lightbox").classList.remove("hidden");
+    }
+
+    function updateLightbox() {
+      const photos = (currentGift.photos || []).filter(p => p && p.src);
+      const photo = photos[lightboxIndex];
+      if (!photo) return;
+      document.getElementById("lightbox-img").src = photo.src;
+      document.getElementById("lightbox-caption").textContent = photo.caption || "";
+      document.getElementById("lightbox-counter").textContent = `${lightboxIndex + 1} / ${photos.length}`;
+    }
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === "lightbox" || e.currentTarget.tagName === "BUTTON") {
+        document.getElementById("lightbox").classList.add("hidden");
+      }
+    }
+
+    function nextLightbox(e) {
+      e.stopPropagation();
+      const photos = (currentGift.photos || []).filter(p => p && p.src);
+      if (!photos.length) return;
+      lightboxIndex = (lightboxIndex + 1) % photos.length;
+      updateLightbox();
+    }
+
+    function prevLightbox(e) {
+      e.stopPropagation();
+      const photos = (currentGift.photos || []).filter(p => p && p.src);
+      if (!photos.length) return;
+      lightboxIndex = (lightboxIndex - 1 + photos.length) % photos.length;
+      updateLightbox();
+    }
+
+    // Keyboard navigation for lightbox
+    window.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightbox");
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") nextLightbox({ stopPropagation: () => {} });
+      if (e.key === "ArrowRight") prevLightbox({ stopPropagation: () => {} });
+    });
+
+    // ---- Customization Panel ----
+    function openEditMode() {
+      document.getElementById("edit-lock-title").value = currentGift.lockTitle || "";
+      document.getElementById("edit-gift-title").value = currentGift.giftTitle || "";
+      document.getElementById("edit-password").value = currentGift.password || "";
+      document.getElementById("edit-hint").value = currentGift.hint || "";
+      document.getElementById("edit-show-counter").checked = Boolean(currentGift.showCounter);
+      document.getElementById("edit-date").value = currentGift.startDate || "";
+      document.getElementById("edit-message").value = currentGift.message || "";
+      document.getElementById("edit-hide-btn-export").checked = currentGift.hideEditInExport !== false;
+
+      editorPhotos = Array.isArray(currentGift.photos)
+        ? currentGift.photos.map(p => ({ src: p.src, caption: p.caption || "" }))
+        : [];
+      renderEditorPhotos();
+      showView("edit-screen");
+    }
+
+    function cancelEdit() {
+      renderLockScreen();
+      showView("lock-screen");
+    }
+
+    // ---- Compress uploaded image using Canvas (max width 1000px, JPEG 0.78) ----
+    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Image load error"));
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      showToast("جاري تجهيز وضغط الصور...", "⏳");
+      let added = 0;
+      for (const file of files) {
+        if (!file.type.startsWith("image/")) continue;
+        try {
+          const dataUrl = await compressImageFile(file, 1000, 0.78);
+          editorPhotos.push({ src: dataUrl, caption: "" });
+          added++;
+        } catch (err) {
+          console.error("Failed to compress image:", err);
+        }
+      }
+      event.target.value = "";
+      renderEditorPhotos();
+      if (added > 0) {
+        showToast(`تمت إضافة ${added} صورة بنجاح!`, "📸");
+      }
+    }
+
+    function addPhotoByUrl() {
+      const input = document.getElementById("photo-url-input");
+      const url = input.value.trim();
+      if (!url) return;
+      editorPhotos.push({ src: url, caption: "" });
+      input.value = "";
+      renderEditorPhotos();
+      showToast("تمت إضافة رابط الصورة", "🔗");
+    }
+
+    function removeEditorPhoto(index) {
+      editorPhotos.splice(index, 1);
+      renderEditorPhotos();
+    }
+
+    function updateEditorCaption(index, value) {
+      if (editorPhotos[index]) {
+        editorPhotos[index].caption = value;
+      }
+    }
+
+    function renderEditorPhotos() {
+      const container = document.getElementById("editor-photos-list");
+      const badge = document.getElementById("photo-count-badge");
+      badge.textContent = `${editorPhotos.length} صور`;
+      container.innerHTML = "";
+
+      if (editorPhotos.length === 0) {
+        container.innerHTML = `<p class="col-span-full text-center text-xs text-rose-200/50 py-3">لم يتم إضافة صور بعد.. ارفع صور من جهازك أو أضف روابط بالأعلى</p>`;
+        return;
+      }
+
+      editorPhotos.forEach((photo, idx) => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl bg-[#180e1c] border border-rose-200/15 p-2.5 flex flex-col gap-2 relative";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "relative rounded-lg overflow-hidden aspect-[4/3] bg-black/40";
+
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = "معاينة";
+        img.className = "w-full h-full object-cover";
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "absolute top-2 left-2 w-7 h-7 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-sm font-bold flex items-center justify-center shadow-lg transition";
+        delBtn.textContent = "×";
+        delBtn.title = "حذف الصورة";
+        delBtn.onclick = () => removeEditorPhoto(idx);
+
+        imgWrap.appendChild(img);
+        imgWrap.appendChild(delBtn);
+
+        const capInput = document.createElement("input");
+        capInput.type = "text";
+        capInput.placeholder = "تعليق قصير (اختياري)...";
+        capInput.value = photo.caption || "";
+        capInput.className = "romantic-input w-full px-3 py-1.5 rounded-lg text-xs";
+        capInput.oninput = (e) => updateEditorCaption(idx, e.target.value);
+
+        card.appendChild(imgWrap);
+        card.appendChild(capInput);
+        container.appendChild(card);
+      });
+    }
+
+    function collectEditorData() {
+      return {
+        lockTitle: document.getElementById("edit-lock-title").value.trim() || "مقفولة بكلمة سر 🔒",
+        giftTitle: document.getElementById("edit-gift-title").value.trim() || "إلى أجمل حاجة في حياتي ❤️",
+        password: document.getElementById("edit-password").value.trim(),
+        hint: document.getElementById("edit-hint").value.trim(),
+        showCounter: document.getElementById("edit-show-counter").checked,
+        startDate: document.getElementById("edit-date").value,
+        message: document.getElementById("edit-message").value.trim(),
+        photos: editorPhotos.map(p => ({ src: p.src, caption: (p.caption || "").trim() })),
+        hideEditInExport: document.getElementById("edit-hide-btn-export").checked
+      };
+    }
+
+    function saveAndPreview(e) {
+      e.preventDefault();
+      currentGift = collectEditorData();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentGift));
+      } catch (err) {
+        console.warn("localStorage quota exceeded:", err);
+        showToast("الصور كبيرة على ذاكرة المتصفح، استخدم زر «تحميل ملف جاهز للإرسال»", "⚠️");
+      }
+      renderLockScreen();
+      showView("lock-screen");
+      showToast("تم الحفظ! جرب تفتح الهدية بكلمة السر الآن 🔒", "❤️");
+    }
+
+    // ---- Download Standalone Ready-to-Send HTML ----
+    function downloadStandaloneHTML() {
+      const form = document.getElementById("editor-form");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = collectEditorData();
+      data.isExported = true;
+
+      // Clone current document HTML and embed data inside <script id="embedded-gift-data">
+      const docClone = document.documentElement.cloneNode(true);
+      const embeddedScript = docClone.querySelector("#embedded-gift-data");
+      if (embeddedScript) {
+        embeddedScript.textContent = JSON.stringify(data).replace(/<\/script/gi, "<\\/script");
+      }
+
+      const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast("تم تحميل ملف index.html مدمج به كل الصور والرسالة! جاهز للرفع", "✅");
+    }
+
+    // ---- Copy Shareable Link (for URLs / text) ----
+    function copyShareableLink() {
+      const form = document.getElementById("editor-form");
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = collectEditorData();
+      const hasBase64 = data.photos.some(p => p.src && p.src.startsWith("data:image"));
+      if (hasBase64) {
+        showToast("الصور المرفوعة من جهازك كبيرة على الرابط؛ استخدم زر «تحميل ملف جاهز للإرسال (HTML)» أفضل!", "💡");
+        return;
+      }
+
+      try {
+        const encoded = encodeGiftData(data);
+        const baseUrl = window.location.href.split("#")[0];
+        const shareUrl = `${baseUrl}#data=${encoded}`;
+        window.history.replaceState(null, "", "#data=" + encoded);
+
+        const temp = document.createElement("textarea");
+        temp.value = shareUrl;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        temp.setSelectionRange(0, 999999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+
+        showToast(ok ? "تم نسخ رابط المشاركة! ابعته لها الآن" : "تم تحديث الرابط في شريط العنوان بالأعلى", "💌");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر إنشاء الرابط، استخدم زر التحميل بدلاً منه", "⚠️");
+      }
+    }
+
+    // ---- Utilities ----
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.classList.add("text-rose-100");
+      } else {
+        input.type = "password";
+        btn.classList.remove("text-rose-100");
+      }
+    }
+
+    function showToast(message, icon = "✨") {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = message;
+      document.getElementById("toast-icon").textContent = icon;
+      toast.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+      }, 3800);
+    }
+
+    function launchFloatingHearts() {
+      const container = document.getElementById("hearts-container");
+      const symbols = ["❤️", "💖", "💕", "💗", "✨", "🌹"];
+      for (let i = 0; i < 28; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = (18 + Math.random() * 22) + "px";
+          heart.style.animationDuration = (3.4 + Math.random() * 2.5) + "s";
+          container.appendChild(heart);
+          setTimeout(() => heart.remove(), 6500);
+        }, i * 100);
+      }
+    }
+
+    // ---- Init ----
+    window.addEventListener("DOMContentLoaded", () => {
+      createBokeh();
+      loadGiftData();
+      renderLockScreen();
+    });
+  </script>
+</body>
+</html>
